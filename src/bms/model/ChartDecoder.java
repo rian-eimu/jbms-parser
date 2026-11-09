@@ -38,6 +38,10 @@ public abstract class ChartDecoder {
 	public BMSModel decode(Path path) {
 		return decode(new ChartInformation(path, lntype, null));		
 	}
+
+	public BMSModel decode(ChartSource source) {
+		return decode(new ChartInformation(source, lntype, null));
+	}
 	
 	/**
 	 * デコードログを取得する
@@ -58,7 +62,7 @@ public abstract class ChartDecoder {
 	 * @return 対応するChartDecoder。存在しない場合はnull
 	 */
 	public static ChartDecoder getDecoder(Path p) {
-		return getDecoder(p.getFileName().toString());
+		return p != null && p.getFileName() != null ? getDecoder(p.getFileName().toString()) : null;
 	}
 
 	public static ChartDecoder getDecoder(ChartSource source) {
@@ -66,6 +70,9 @@ public abstract class ChartDecoder {
 	}
 
 	public static ChartDecoder getDecoder(String name) {
+		if (name == null) {
+			return null;
+		}
 		final String s = name.toLowerCase();
 		if (s.endsWith(".bms") || s.endsWith(".bme") || s.endsWith(".bml") || s.endsWith(".pms") || s.endsWith(".bmc")) {
 			return new BMSDecoder(BMSModel.LNTYPE_LONGNOTE);

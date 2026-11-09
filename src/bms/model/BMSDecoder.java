@@ -97,6 +97,10 @@ public class BMSDecoder extends ChartDecoder {
 	public BMSModel decode(byte[] data, boolean ispms, int[] random) {
 		return this.decode((ChartSource) null, data, ispms, random);
 	}
+
+	public BMSModel decode(byte[] data, String location, boolean ispms, int[] random) {
+		return this.decode(new ByteArrayChartSource(location, data), data, ispms, random);
+	}
 	
 	/**
 	 * 指定したBMSファイルをモデルにデコードする
